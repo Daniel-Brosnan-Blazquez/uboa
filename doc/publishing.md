@@ -14,7 +14,7 @@ python -m pip install build twine
 python -m unittest discover -s tools -p 'test_*.py'
 python -m build
 python -m twine check --strict dist/*
-python tools/check_distribution.py dist --tag v1.0.7
+python tools/check_distribution.py dist --tag v0.1.0
 ```
 
 Use an empty `dist` directory. The tag must match `v` followed by the project
@@ -26,7 +26,7 @@ Install each artifact in a clean environment. From outside the checkout, run
 the installed-resource checker using its absolute path:
 
 ```bash
-python -m pip install /path/to/uboa/dist/uboa-1.0.7-py3-none-any.whl
+python -m pip install /path/to/uboa/dist/uboa-0.1.0-py3-none-any.whl
 python -m pip check
 cd /tmp
 python /path/to/uboa/tools/check_installed_resources.py
@@ -47,15 +47,20 @@ tests run separately in `uboa-testing.yml`.
 3. Configure PyPI Trusted Publishing for this repository's `uboa-publish.yml`
    workflow and the GitHub `pypi` environment before the first upload.
 4. Publish a GitHub release whose tag is exactly `v` followed by the package
-   version, for example `v1.0.7`, targeting the validated commit.
+   version, for example `v0.1.0`, targeting the validated commit.
 5. The packaging workflow verifies the tag, builds and checks both artifacts,
    and uploads them to PyPI through the `pypi` environment.
 6. Verify [UBOA on PyPI](https://pypi.org/project/uboa/) and install the release
-   in a fresh environment with `python -m pip install uboa==1.0.7`.
+   in a fresh environment with `python -m pip install uboa==0.1.0`.
+
+Commit the version change before tagging the release. A release workflow builds
+the tagged commit; rerunning an existing release does not pick up later version
+changes. If validation reports a different version, check the package metadata
+in the commit targeted by the release tag.
 
 Pushes and pull requests build and validate artifacts. Only published GitHub
 releases upload them. Prereleases also upload: use a PEP 440 version such as
-`1.0.8rc1` and the matching `v1.0.8rc1` tag.
+`0.1.1rc1` and the matching `v0.1.1rc1` tag.
 
 ## Manual upload
 

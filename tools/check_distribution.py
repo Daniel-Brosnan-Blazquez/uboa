@@ -124,6 +124,6 @@ def check(directory, tag=""):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, nargs="?", default=Path("dist"))
-    parser.add_argument("--tag", default="", help="release tag, such as v1.0.7")
+    parser.add_argument("--tag", default="", help="release tag, such as v0.1.0")
     args = parser.parse_args()
     check(args.directory, args.tag)

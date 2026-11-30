@@ -6,7 +6,7 @@ from check_distribution import RESOURCES, check_contents, check_metadata
 
 METADATA = b'''Metadata-Version: 2.4
 Name: uboa
-Version: 1.0.7
+Version: 0.1.0
 License-Expression: MIT
 Requires-Python: <3.12,>=3.9
 Description-Content-Type: text/markdown
@@ -19,11 +19,11 @@ Project-URL: Repository, https://github.com/danielbrosnan/uboa
 
 class DistributionChecks(unittest.TestCase):
     def test_metadata_accepts_normalized_python_specifiers(self):
-        self.assertEqual(check_metadata(METADATA, "v1.0.7"), "1.0.7")
+        self.assertEqual(check_metadata(METADATA, "v0.1.0"), "0.1.0")
 
     def test_release_tag_must_match_version(self):
         with self.assertRaisesRegex(SystemExit, "Release tag must match"):
-            check_metadata(METADATA, "v1.0.8")
+            check_metadata(METADATA, "v0.1.1")
 
     def test_suite_component_dependency_is_rejected(self):
         metadata = METADATA.replace(b"Requires-Dist: sqlalchemy==1.3.22", b"Requires-Dist: otherboa>=1.0.0")
